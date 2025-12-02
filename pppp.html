@@ -1,0 +1,444 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>طلب خدمة دعم أجهزة مدرسية</title>
+    <!-- خط جميل -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Tajawal", Arial, sans-serif;
+            background: linear-gradient(135deg, 
+
+#1e3c72, #2a5298, #00b4db);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #222;
+        }
+
+        .page-wrapper {
+            width: 100%;
+            max-width: 750px;
+            position: relative;
+        }
+
+        .badge {
+            text-align: center;
+            padding: 10px 15px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #fff;
+
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fcb045);
+        }
+
+        .top-badge {
+            margin: 0 auto 15px auto;
+        }
+
+        .bottom-badge {
+            margin: 20px auto 0 auto;
+            background: linear-gradient(135deg, #00c6ff, #0072ff, #4facfe);
+            font-size: 0.95rem;
+        }
+
+        .form-card {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+
+            padding: 25px 25px 20px 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            backdrop-filter: blur(6px);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-header h1 {
+            margin: 0;
+            font-size: 1.6rem;
+            color: #12326b;
+        }
+
+        .form-header p {
+            margin: 6px 0 0 0;
+            color: #555;
+            font-size: 0.95rem;
+
+        }
+
+        .stats-bar {
+            background: #f3f7ff;
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 18px;
+            font-size: 0.95rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #dde7ff;
+        }
+
+        .stats-bar span {
+            font-weight: 700;
+            color: #12326b;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 4px;
+            font-weight: 600;
+            color: #12326b;
+            font-size: 0.95rem;
+        }
+
+        input[type="text"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #ccd6f6;
+            font-size: 0.95rem;
+            font-family: "Tajawal", Arial, sans-
+
+serif;
+            outline: none;
+            transition: border 0.2s, box-shadow 0.2s, transform 0.08s;
+        }
+
+        input[type="text"]:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #0072ff;
+            box-shadow: 0 0 0 3px rgba(0,114,255,0.18);
+            transform: translateY(-1px);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        .buttons-row {
+
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        button,
+        input[type="submit"] {
+            border: none;
+            border-radius: 999px;
+            padding: 10px 18px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: "Tajawal", Arial, sans-serif;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: transform 0.1s, box-
+
+shadow 0.1s, opacity 0.1s, background 0.2s;
+        }
+
+        .primary-btn {
+            background: #004e92; /* أزرق بحري */
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(0, 78, 146, 0.4);
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(0, 78, 146, 0.55);
+            opacity: 0.97;
+        }
+
+        .primary-btn:active {
+            transform: translateY(1px);
+            box-shadow: 0 2px 6px rgba(0, 78, 
+
+146, 0.5);
+        }
+
+        .secondary-btn {
+            background: #004e92; /* أيضاً أزرق بحري */
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(0, 78, 146, 0.35);
+        }
+
+        .secondary-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 14px rgba(0, 78, 146, 0.45);
+        }
+
+        .secondary-btn:active {
+            transform: translateY(1px);
+            box-shadow: 0 2px 6px rgba(0, 78, 146, 0.4);
+
+        }
+
+        .confirmation {
+            margin-top: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #0a8a3a;
+            background: #e6f8ed;
+            border-radius: 10px;
+            padding: 8px 10px;
+            display: none;
+        }
+
+        .contact-display {
+            margin-top: 12px;
+            display: none;
+            background: #f2f6ff;
+            border-radius: 14px;
+            padding: 12px 15px;
+            border: 1px dashed #99b5ff;
+        }
+
+
+        .contact-display .phone {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #004e92;
+        }
+
+        .contact-display .title {
+            margin-top: 4px;
+            font-size: 0.98rem;
+            letter-spacing: 0.07em;
+            font-weight: 700;
+            color: #222;
+        }
+
+        .hint {
+            font-size: 0.8rem;
+            color: #777;
+            margin-top: 2px;
+        }
+
+        @media (max-width: 600px) {
+            .form-card {
+                padding: 18px 16px 16px 16px;
+            }
+            .form-header h1 {
+                font-size: 1.4rem;
+            }
+            .stats-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+    <!-- أعلى الصفحة: اسم المدرسة -->
+    <div class="badge top-badge">
+        🏫 مدرسة عبدالله بن الزبير للتعليم الأساسي
+    </div>
+
+
+    <!-- بطاقة النموذج -->
+    <div class="form-card">
+        <div class="form-header">
+            <h1>طلب خدمة دعم أجهزة مدرسية</h1>
+            <p>يرجى تعبئة البيانات التالية ليتم استلام طلبك والتعامل معه في أقرب وقت ممكن.</p>
+        </div>
+
+        <!-- إحصائيات الطلبات -->
+        <div class="stats-bar">
+            <div>إجمالي الطلبات (المنجزة وغير المنجزة): <span id="total-requests">0</span></div>
+            <div>الطلبات في الانتظار: <span id="pending-requests">0</span></div>
+        </div>
+
+        <!-- النموذج -->
+        <form id="service-form">
+            <div class="form-group">
+
+                <label for="teacher-name">اسم المعلم</label>
+                <input type="text" id="teacher-name" name="teacherName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="service-type">نوع الخدمة المطلوبة</label>
+                <select id="service-type" name="serviceType" required>
+                    <option value="" disabled selected>اختر نوع الخدمة</option>
+                    <option value="صيانة جهاز">صيانة جهاز</option>
+                    <option value="تركيب جهاز جديد">تركيب جهاز جديد</option>
+                    <option value="تحديث أو تثبيت برامج">تحديث أو تثبيت برامج</option>
+                    <option value="مشكلة في الشبكة أو الإنترنت">مشكلة في الشبكة أو الإنترنت</option>
+
+                    <option value="استشارة تقنية">استشارة تقنية</option>
+                    <option value="أخرى">أخرى</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="location">مكان تقديم الخدمة</label>
+                <select id="location" name="location" required>
+                    <option value="" disabled selected>اختر مكان الخدمة</option>
+                    <option value="فصل دراسي">فصل دراسي</option>
+                    <option value="مختبر الحاسوب">مختبر الحاسوب</option>
+                    <option value="مركز المصادر">مركز المصادر</option>
+                    <option value="التوجيه 
+
+المهني">التوجيه المهني</option>
+                    <option value="مكتب إداري">مكتب إداري</option>
+                    <option value="أخرى">أخرى</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">رقم التواصل</label>
+                <input type="text" id="phone" name="phone" required>
+                <div class="hint">يرجى إدخال رقم الهاتف للتواصل عند الحاجة.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="details">تفاصيل إضافية (اختياري)</label>
+                <textarea id="details" 
+
+name="details" placeholder="مثال: نوع الجهاز، رقم الغرفة، وصف المشكلة باختصار"></textarea>
+            </div>
+
+            <div class="buttons-row">
+                <input type="submit" value="إرسال الطلب" class="primary-btn">
+                <button type="button" id="contact-btn" class="secondary-btn">اتصل بنا</button>
+            </div>
+
+            <div id="confirmation" class="confirmation">
+                تم إرسال الطلب، شكراً.
+            </div>
+
+            <div id="contact-display" class="contact-display">
+                <div class="phone">📞 95532422</div>
+
+                <div class="title">فني دعم أجهزة مدرسية</div>
+            </div>
+        </form>
+    </div>
+
+    <!-- أسفل الصفحة: الإعداد والإشراف -->
+    <div class="badge bottom-badge">
+        إعداد الأستاذ أحمد سيف المعمري – إشراف الدكتور ياسر الشهومي
+    </div>
+</div>
+
+<script>
+    // ========== العدادات باستخدام localStorage ==========
+    const totalEl = document.getElementById('total-requests');
+    const pendingEl = document.getElementById('pending-requests');
+
+
+    function loadCounters() {
+        const total = parseInt(localStorage.getItem('totalRequests') || '0', 10);
+        const pending = parseInt(localStorage.getItem('pendingRequests') || '0', 10);
+
+        totalEl.textContent = total;
+        pendingEl.textContent = pending;
+    }
+
+    function incrementCounters() {
+        let total = parseInt(localStorage.getItem('totalRequests') || '0', 10);
+        let pending = parseInt(localStorage.getItem('pendingRequests') || '0', 10);
+
+        total++;
+        pending++; // في هذا النموذج كل طلب جديد يعتبر "في الانتظار"
+
+        localStorage.setItem('totalRequests', total.toString());
+        localStorage.setItem('pendingRequests', pending.toString());
+
+        totalEl.textContent = total;
+        pendingEl.textContent = pending;
+    }
+
+    loadCounters();
+
+    // ========== التعامل مع النموذج ==========
+    const form = document.getElementById('service-form');
+    const confirmation = 
+
+document.getElementById('confirmation');
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault(); // نمنع الإرسال الافتراضي للتحكم أكثر
+
+        const teacherName = document.getElementById('teacher-name').value.trim();
+        const serviceType = document.getElementById('service-type').value;
+        const location = document.getElementById('location').value;
+        const phone = document.getElementById('phone').value.trim();
+        const details = document.getElementById('details').value.trim();
+
+
+        // إنشاء نص الرسالة للإيميل
+        const to = "mom789111@gmail.com"; // الإيميل مخفي داخل الكود فقط
+        const subject = encodeURIComponent("طلب خدمة دعم أجهزة مدرسية");
+        const bodyLines = [
+            "تفاصيل طلب خدمة دعم أجهزة مدرسية:",
+            "----------------------------------",
+            "اسم المعلم: " + teacherName,
+            "نوع الخدمة: " + serviceType,
+            "مكان الخدمة: " + location,
+            "رقم التواصل: " + phone,
+            "تفاصيل إضافية: " + (details || "لا يوجد"),
+            "تاريخ ووقت الإرسال: " + new Date().toLocaleString('ar-EG')
+        ];
+
+        const body = encodeURIComponent(bodyLines.join("\n")
+
+);
+        const mailtoLink = `mailto:${to}?subject=${subject}&body=${body}`;
+
+        // زيادة العدادات وحفظها
+        incrementCounters();
+
+        // إظهار رسالة تم الإرسال
+        confirmation.style.display = 'block';
+
+        // تنظيف الحقول (اختياري)
+        form.reset();
+
+        // فتح برنامج البريد للإرسال
+        window.location.href = mailtoLink;
+    });
+
+    // ========== زر "اتصل بنا" ==========
+    const contactBtn = document.getElementById('contact-btn');
+    const contactDisplay = 
+
+document.getElementById('contact-display');
+
+    contactBtn.addEventListener('click', function () {
+        contactDisplay.style.display = 'block';
+        contactDisplay.scrollIntoView({behavior: "smooth", block: "center"});
+    });
+</script>
+</body>
+</html>
